@@ -58,7 +58,7 @@ export const nf2026 = {
   },
   online: {
     title: "京大マイクラワールドonline",
-    introduction: "自宅からMinecraftで参加。冒険するゲームと、自由に見て回れる建築展示。",
+    introduction: "「京大マイクラワールドonline」にご参加いただき、ありがとうございました！ NFMMOは2026年12月20日（日）まで引き続きお楽しみいただけます。オンライン版の京大トレジャーランを含む、その他のNFオンライン企画は終了しました。",
     games: [
       {
         id: "nf-mmo",
@@ -72,26 +72,26 @@ export const nf2026 = {
       },
       {
         id: "nf-drift",
-        title: "Drift",
+        title: "Drift（終了）",
         description:
           "最大3人で「Abyss」へ潜航するPvE戦闘コンテンツ。制限時間内に敵を倒し、装備や「晶石」の効果を組み合わせて攻略を目指します。",
         edition: "Java版 1.20.1",
         players: "1〜3人",
         recommendedAge: "16歳以上推奨",
         duration: "1回約45分",
-        period: "公開予定：11月20〜22日",
+        period: "公開期間：11月20〜22日",
       },
     ],
     buildings: {
-      title: "KUMC建築観覧",
+      title: "KUMC建築観覧（終了）",
       description:
-        "Java版・統合版対応。京大再現キャンパスなど、メンバーの建築を自分のペースで観覧。",
+        "Java版・統合版で、京大再現キャンパスなどKUMCメンバーの建築を公開しました。",
     },
     collaboration: {
-      title: "むっつんさんコラボ展示",
+      title: "むっつんさんコラボ展示（終了）",
       description:
-        "Java版・統合版対応。「天空宮殿」は動画に映っていない部分まで。「氷の浮島」では氷の木や多面体、ガラスとエンドロッドによる表現を楽しめます。",
+        "Java版・統合版で「天空宮殿」と「氷の浮島」を展示しました。「天空宮殿」では動画に映っていない部分まで公開し、「氷の浮島」では氷の木や多面体、ガラスとエンドロッドによる表現をご覧いただきました。",
     },
-    connectionNotice: "接続情報は11月20日公開予定。",
+    serverAddress: "26nf.kumc-club.net",
   },
 } as const;

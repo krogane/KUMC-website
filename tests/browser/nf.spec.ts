@@ -20,8 +20,8 @@ test("NF dates, editions and visitor information stay associated with the right 
   await expect(mmo).toContainText("15歳以上推奨");
   await expect(mmo).toContainText("数時間〜");
   await expect(mmo).not.toContainText("制作：KUMC＆むっつん");
-  const drift = page.getByRole("article", { name: "Drift", exact: true });
-  for (const text of ["Java版 1.20.1", "1〜3人", "16歳以上推奨", "1回約45分", "公開予定：11月20〜22日", "晶石"]) {
+  const drift = page.getByRole("article", { name: "Drift（終了）", exact: true });
+  for (const text of ["Java版 1.20.1", "1〜3人", "16歳以上推奨", "1回約45分", "公開期間：11月20〜22日", "晶石"]) {
     await expect(drift).toContainText(text);
   }
   const goods = page.getByRole("article", { name: "オリジナルグッズのガチャガチャ", exact: true });
@@ -31,7 +31,20 @@ test("NF dates, editions and visitor information stay associated with the right 
   await expect(treasure).not.toContainText("有料");
   await expect(treasure).not.toContainText(/\d+円/);
   await expect(page.getByRole("article", { name: "会報誌「KU匠」", exact: true })).not.toContainText(/\d+円/);
-  await expect(page.locator(".nf-connection")).toContainText("接続情報は11月20日公開予定。");
+  const online = page.locator("#nf-online");
+  const notice = online.locator(".nf-online-introduction");
+  await expect(notice).toContainText("ありがとうございました");
+  await expect(notice).toContainText("NFMMOは2026年12月20日（日）まで");
+  await expect(notice).toContainText("その他のNFオンライン企画は終了しました");
+  await expect(online.getByRole("heading", { name: "NFMMOの参加方法（1〜4人）" })).toBeVisible();
+  const steps = online.locator(".nf-join li");
+  await expect(steps.nth(0)).toContainText("Java版 26.3");
+  await expect(steps.nth(1).locator("code")).toHaveText("26nf.kumc-club.net");
+  await expect(steps.nth(2)).toContainText("サーバーに接続");
+  for (const name of ["KUMC建築観覧（終了）", "むっつんさんコラボ展示（終了）"]) {
+    await expect(online.getByRole("heading", { name, exact: true })).toBeVisible();
+  }
+  await expect(online).not.toContainText("公開予定");
   await expect(page.locator(".nf-onsite-image figcaption")).toHaveText("京大マイクラワールドのNF紹介画像");
   await expect(page.locator(".nf-online-image figcaption")).toHaveText("オンライン企画の紹介画像");
   expect(await page.locator(".nf-page").evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);

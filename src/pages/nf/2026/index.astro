@@ -130,6 +130,14 @@ import "../../../styles/nf2026.css";
       <div class="container">
         <h2 id="nf-online-title" class="nf-heading">{nf.online.title}</h2>
         <p class="nf-online-introduction">{nf.online.introduction}</p>
+        <div class="nf-join">
+          <h3 class="nf-project-heading">NFMMOの参加方法（1〜4人）</h3>
+          <ol>
+            <li>Minecraft Java版 26.3を起動し、「マルチプレイ」から「サーバーを追加」を選びます。</li>
+            <li>「サーバーアドレス」に <code>{nf.online.serverAddress}</code> を入力し、「完了」を選びます。</li>
+            <li>一覧から追加したサーバーを選び、「サーバーに接続」を押します。</li>
+          </ol>
+        </div>
         <NfImage image="online" class="nf-online-image" />
         <div class="nf-games">
           {nf.online.games.map(game => (
@@ -157,7 +165,6 @@ import "../../../styles/nf2026.css";
           </article>
         </div>
         <div class="nf-connection">
-          <p>{nf.online.connectionNotice}</p>
           <a class="nf-text-link" href={site.x} target="_blank" rel="noopener noreferrer">参加に関する最新情報（X） <Arrow external /></a>
         </div>
       </div>

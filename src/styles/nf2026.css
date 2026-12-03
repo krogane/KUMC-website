@@ -131,6 +131,11 @@ html:has(.nf-page) { scroll-behavior: auto; }
 /* Online activities and access. The introduction image is not a game label. */
 .nf-online { padding: 72px 0 0; }
 .nf .nf-online-introduction { font-size: 19px; margin: 14px 0 28px; }
+.nf-join { margin-bottom: 28px; padding: 20px; background: var(--nf-pale); }
+.nf .nf-join h3 { font-size: 22px; }
+.nf .nf-join ol { padding-inline-start: 1.6em; margin-top: 12px; }
+.nf-join li + li { margin-top: 6px; }
+.nf-join code { overflow-wrap: anywhere; }
 .nf .nf-game-image { margin-top: 18px; }
 .nf .nf-onsite-image, .nf .nf-online-image { max-width: 960px; margin-inline: auto; }
 .nf-games { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: 42px 0; }
