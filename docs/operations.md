@@ -6,6 +6,14 @@
 
 GitHubの公開リポジトリでは60日間活動がない場合にスケジュールが無効になることがあります。Actionsの有効状態を月次確認し、停止時は原因を確認して再有効化します。[GitHub schedule仕様](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
+## 公開状態と監査
+
+- Actions の Public site availability は毎時11分・41分（予定）に外部からトップ、FAQ、wwwなしのトップのHTTPS応答・転送先・タイトルを確認します。失敗したURLだけを10秒間隔で最大3回確認します。ページ名やURLを変更するときは `scripts/check-uptime.py` も更新します。手動実行も可能です。Actions自体の障害や短時間の停止は検知できないことがあります。
+- Build and deploy Pages の失敗時は、上記の監視結果と最後に成功した公開を確認します。検証で停止しても直前の公開内容は残ります。
+- Dependency audit は毎日6時37分（日本時間、予定）にlockfileを監査します。失敗時はログでレジストリの通信障害と high 以上の指摘を区別し、該当パッケージの更新と再検証を行います。通知はGitHub Actionsの個人設定に従います。
+- PR、mainへのpush、手動公開では毎回監査します。定期公開では直近の利用可能な成功スナップショットとコミットが同じ場合だけ監査を省略します。RSS検証・公開範囲・秘密情報・ブラウザの検証は毎回実行します。
+- Playwright更新時は `pages.yml` と `validate.yml` の公式イメージを `@playwright/test` と同じ版のダイジェストに揃えます。Cheerioがparse5 8系以降に対応したら、対象を限定したoverrideを外し、`npm ls parse5` とビルドで確認します。
+
 ## フィード障害
 
 1. Actionsの実行サマリーの警告と、`.cache/feeds.json` の `fetchedAt` を確認する。取得日時は画面には表示しない。
